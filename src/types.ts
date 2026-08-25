@@ -13,13 +13,32 @@ export interface PipelineStep {
 export interface ServiceNodeData {
   id: string;
   name: string;
-  status: 'Healthy' | 'CRITICAL' | 'Warning';
+  status: 'Healthy' | 'CRITICAL' | 'Warning' | 'DEGRADED';
   latency?: string;
   metrics?: string;
   icon: string;
   x: number;
   y: number;
   isIncident?: boolean;
+}
+
+export interface TopologyNode {
+  id: string;
+  name: string;
+  role?: string;
+  status?: 'NOMINAL' | 'CRITICAL' | 'DEGRADED' | 'WARNING' | 'HEALTHY' | 'ACTIVE';
+  latency_ms?: number;
+  throughput?: string;
+  errorRate?: string;
+  resourceUsage?: string;
+  protocol?: string;
+}
+
+export interface TopologyEdge {
+  from: string;
+  to: string;
+  status?: 'nominal' | 'active' | 'warning' | 'critical';
+  latency_ms?: number;
 }
 
 export interface AlertItem {

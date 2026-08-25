@@ -66,6 +66,69 @@ deployment.apps/checkout-service restarted
   },
 };
 
+export const resolvedIncidentState: ActiveIncidentState = {
+  incidentId: 'INC-NOMINAL-000',
+  title: 'All Cluster Services Operational — 0 Errors',
+  service: 'api-gateway',
+  severity: 'LOW',
+  timeAgo: 'Live',
+  description: 'Envoy service mesh and all microservices operating smoothly within nominal SLO boundaries.',
+  confidence: 100,
+  sopMatched: 'SOP-000 (Nominal Health Baseline)',
+  duration: '0.0s',
+  blastRadius: '0 Services Affected',
+  currentStepIndex: 5,
+  steps: [
+    { id: 1, label: 'Telemetry Ingest', sublabel: '0 Errors', time: 'Active', status: 'completed' },
+    { id: 2, label: 'Vector Runbook', sublabel: 'Synchronized', time: 'Active', status: 'completed' },
+    { id: 3, label: 'Root Diagnostics', sublabel: 'Nominal', time: 'Active', status: 'completed' },
+    { id: 4, label: 'Safety Guardrail', sublabel: 'Enforced', time: 'Active', status: 'completed' },
+    { id: 5, label: 'Rolling Remediation', sublabel: 'Idle', time: 'Active', status: 'completed' },
+    { id: 6, label: 'Health Verification', sublabel: '100% Healthy', time: 'Active', status: 'completed' },
+  ],
+  currentStepName: 'Continuous SRE Health Monitoring',
+  currentStepDescription: 'Zero active alerts detected across Prometheus, Datadog, Grafana and webhook feeds.',
+  proposedCommand: 'kubectl get pods -A --field-selector=status.phase=Running',
+  riskLevel: 'LOW',
+  category: 'SAFE',
+  nextStepLabel: 'Monitoring Nominal Baseline',
+  nextStepStatus: 'All Systems Nominal',
+  rootCause: 'No active anomalies or threshold breaches.',
+  recommendedAction: 'Maintain current production workload distribution.',
+  evidenceSources: 'Prometheus eBPF, Envoy Mesh Telemetry',
+  terminalOutput: `$ kubectl get pods -n production
+NAME                                READY   STATUS    RESTARTS   AGE
+checkout-service-7f9b8c-9b1         1/1     Running   0          42m
+checkout-service-7f9b8c-k4m         1/1     Running   0          42m
+checkout-service-7f9b8c-x2q         1/1     Running   0          18s
+postgresql-primary-0                1/1     Running   0          3d
+api-gateway-envoy-749c99            1/1     Running   0          5d
+✓ All 18 pods healthy (p99 latency: 14ms)`,
+  timeline: [
+    { time: '11:24:08', event: 'Health probes verified 100% healthy baseline', source: 'Health Probe' },
+    { time: '11:24:07', event: 'Rolling pod replacement completed successfully', source: 'Kubelet' },
+    { time: '11:24:06', event: 'Safety guardrails verified 0 blast radius', source: 'Policy Engine' },
+  ],
+  postMortem: {
+    executiveSummary: 'All production services are running nominally with 0 critical incidents and 100% SLO availability.',
+    impact: {
+      service: 'All Core Services',
+      severity: 'LOW',
+      duration: '0s',
+      usersAffected: '0 (100% Availability)',
+      availabilityImpact: '0.0%',
+    },
+    rootCauseAnalysis: 'System in nominal operating baseline.',
+    preventativeMeasures: [
+      'Continuous eBPF telemetry streaming enabled',
+      'Automated proactive scaling policies active',
+    ],
+    actionItems: [
+      'Baseline performance benchmarks met across all clusters',
+    ],
+  },
+};
+
 export const chaosExperiments: ChaosExperiment[] = [
   {
     id: 'exp-oom',

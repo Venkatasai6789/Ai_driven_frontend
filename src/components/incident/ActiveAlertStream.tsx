@@ -82,25 +82,25 @@ export const ActiveAlertStream: React.FC<ActiveAlertStreamProps> = ({
     switch (severity) {
       case 'CRITICAL':
         return (
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FEE2E2] text-[#DC2626] border border-[#FECACA] tracking-wide">
+          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FEE2E2] dark:bg-rose-950/60 text-[#DC2626] dark:text-rose-400 border border-[#FECACA] dark:border-rose-800/40 tracking-wide font-mono">
             CRIT
           </span>
         );
       case 'HIGH':
         return (
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FEF3C7] text-[#D97706] border border-[#FDE68A] tracking-wide">
+          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FEF3C7] dark:bg-amber-950/60 text-[#D97706] dark:text-amber-400 border border-[#FDE68A] dark:border-amber-800/40 tracking-wide font-mono">
             HIGH
           </span>
         );
       case 'MEDIUM':
         return (
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FEF9C3] text-[#CA8A04] border border-[#FEF08A] tracking-wide">
+          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FEF9C3] dark:bg-yellow-950/60 text-[#CA8A04] dark:text-yellow-400 border border-[#FEF08A] dark:border-yellow-800/40 tracking-wide font-mono">
             MED
           </span>
         );
       case 'LOW':
         return (
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#E0F2FE] text-[#0284C7] border border-[#BAE6FD] tracking-wide">
+          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#E0F2FE] dark:bg-sky-950/60 text-[#0284C7] dark:text-sky-400 border border-[#BAE6FD] dark:border-sky-800/40 tracking-wide font-mono">
             LOW
           </span>
         );
@@ -110,40 +110,40 @@ export const ActiveAlertStream: React.FC<ActiveAlertStreamProps> = ({
   const getSeverityIcon = (severity: IncidentSeverity) => {
     switch (severity) {
       case 'CRITICAL':
-        return <AlertTriangle className="w-3.5 h-3.5 text-[#DC2626] fill-[#FEE2E2]" />;
+        return <AlertTriangle className="w-3.5 h-3.5 text-[#DC2626] dark:text-rose-400 fill-[#FEE2E2] dark:fill-rose-950/60" />;
       case 'HIGH':
-        return <AlertTriangle className="w-3.5 h-3.5 text-[#D97706]" />;
+        return <AlertTriangle className="w-3.5 h-3.5 text-[#D97706] dark:text-amber-400" />;
       case 'MEDIUM':
-        return <AlertCircle className="w-3.5 h-3.5 text-[#CA8A04]" />;
+        return <AlertCircle className="w-3.5 h-3.5 text-[#CA8A04] dark:text-yellow-400" />;
       case 'LOW':
-        return <Info className="w-3.5 h-3.5 text-[#0284C7]" />;
+        return <Info className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400" />;
     }
   };
 
   return (
     <div
       id="active-alert-stream-card"
-      className="bg-white border border-[#E2E8F0] rounded-xl p-3.5 shadow-sm flex flex-col justify-between transition-all"
+      className="bg-white dark:bg-[#090C14] border border-[#E2E8F0] dark:border-white/[0.08] rounded-xl p-3.5 shadow-sm flex flex-col justify-between transition-colors duration-300"
     >
       {/* Header */}
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <span className="px-1.5 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-mono font-bold">
+          <span className="px-1.5 py-0.5 rounded bg-[#0F172A] dark:bg-white/[0.08] text-white text-[10px] font-mono font-bold">
             3A
           </span>
           <div>
-            <h2 className="text-[11.5px] font-bold text-[#0F172A] tracking-wider uppercase font-sans">
+            <h2 className="text-[11.5px] font-bold text-[#0F172A] dark:text-white tracking-wider uppercase font-sans">
               TELEMETRY ALERTS
             </h2>
-            <p className="text-[10px] text-[#64748B] font-medium leading-none mt-0.5">
+            <p className="text-[10px] text-[#64748B] dark:text-zinc-400 font-medium leading-none mt-0.5">
               Click alert to triage scenario
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-1.5">
-          <span className="flex items-center gap-1 text-[10px] font-semibold text-[#16A34A] bg-[#DCFCE7] px-2 py-0.5 rounded-full border border-[#BBF7D0]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-pulse" />
+          <span className="flex items-center gap-1 text-[10px] font-semibold text-[#16A34A] dark:text-emerald-400 bg-[#DCFCE7] dark:bg-emerald-950/50 px-2 py-0.5 rounded-full border border-[#BBF7D0] dark:border-emerald-800/40">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] dark:bg-emerald-400 animate-pulse" />
             Live eBPF
           </span>
         </div>
@@ -162,8 +162,8 @@ export const ActiveAlertStream: React.FC<ActiveAlertStreamProps> = ({
               onClick={() => onSelectAlert(alert.experimentId)}
               className={`w-full text-left flex items-center justify-between p-2 rounded-lg border transition-all cursor-pointer group ${
                 isSelected
-                  ? 'border-[#16A34A] bg-[#F0FDF4] shadow-[0_0_0_1px_#16A34A]'
-                  : 'border-[#E2E8F0] hover:border-[#94A3B8] hover:bg-[#F8FAFC]'
+                  ? 'border-[#16A34A] dark:border-emerald-500 bg-[#F0FDF4] dark:bg-emerald-950/30 shadow-[0_0_0_1px_#16A34A] dark:shadow-[0_0_0_1px_#10B981]'
+                  : 'border-[#E2E8F0] dark:border-white/[0.08] bg-white dark:bg-[#0E121B] hover:border-[#94A3B8] dark:hover:border-white/[0.18] hover:bg-[#F8FAFC] dark:hover:bg-[#141A26]'
               }`}
             >
               <div className="flex items-center gap-2 min-w-0 flex-1">
@@ -171,20 +171,20 @@ export const ActiveAlertStream: React.FC<ActiveAlertStreamProps> = ({
                 <div className="flex-shrink-0">{getSeverityBadge(alert.severity)}</div>
                 <div className="flex flex-col min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <span className={`text-[11px] font-bold leading-tight truncate ${isSelected ? 'text-[#14532D]' : 'text-[#0F172A]'}`}>
+                    <span className={`text-[11px] font-bold leading-tight truncate ${isSelected ? 'text-[#14532D] dark:text-emerald-300' : 'text-[#0F172A] dark:text-zinc-200'}`}>
                       {alert.title}
                     </span>
                     {isSelected && (
-                      <span className="px-1 py-0.2 rounded text-[8.5px] font-mono font-bold bg-[#16A34A] text-white flex-shrink-0">
+                      <span className="px-1 py-0.2 rounded text-[8.5px] font-mono font-bold bg-[#16A34A] dark:bg-emerald-500 text-white flex-shrink-0">
                         ACTIVE
                       </span>
                     )}
                   </div>
                   <div className="flex items-center gap-2 mt-0.5">
-                    <span className="text-[9.5px] font-mono text-[#64748B] font-medium leading-none">
+                    <span className="text-[9.5px] font-mono text-[#64748B] dark:text-zinc-400 font-medium leading-none">
                       {alert.service}
                     </span>
-                    <span className="text-[9px] font-mono text-[#94A3B8] leading-none">
+                    <span className="text-[9px] font-mono text-[#94A3B8] dark:text-zinc-500 leading-none">
                       · {alert.metric}
                     </span>
                   </div>
@@ -192,14 +192,14 @@ export const ActiveAlertStream: React.FC<ActiveAlertStreamProps> = ({
               </div>
 
               <div className="flex items-center gap-1.5 flex-shrink-0 ml-2">
-                <span className="text-[10px] text-[#64748B] font-mono whitespace-nowrap">
+                <span className="text-[10px] text-[#64748B] dark:text-zinc-400 font-mono whitespace-nowrap">
                   {alert.timeAgo}
                 </span>
                 <ChevronRight
                   className={`w-3.5 h-3.5 transition-transform ${
                     isSelected
-                      ? 'text-[#16A34A] translate-x-0.5'
-                      : 'text-[#94A3B8] group-hover:text-[#0F172A]'
+                      ? 'text-[#16A34A] dark:text-emerald-400 translate-x-0.5'
+                      : 'text-[#94A3B8] dark:text-zinc-500 group-hover:text-[#0F172A] dark:group-hover:text-white'
                   }`}
                 />
               </div>
@@ -209,12 +209,12 @@ export const ActiveAlertStream: React.FC<ActiveAlertStreamProps> = ({
       </div>
 
       {/* Footer Info */}
-      <div className="pt-2 mt-1 border-t border-[#E2E8F0] flex items-center justify-between text-[10px] text-[#64748B]">
+      <div className="pt-2 mt-1 border-t border-[#E2E8F0] dark:border-white/[0.08] flex items-center justify-between text-[10px] text-[#64748B] dark:text-zinc-400">
         <span className="font-mono">5 active feeds connected</span>
         <button
           type="button"
           onClick={onOpenDossier}
-          className="text-[#0F172A] hover:text-[#16A34A] font-semibold hover:underline cursor-pointer flex items-center gap-1"
+          className="text-[#0F172A] dark:text-zinc-200 hover:text-[#16A34A] dark:hover:text-emerald-400 font-semibold hover:underline cursor-pointer flex items-center gap-1 transition-colors"
         >
           <span>Open Full Stream</span>
           <ChevronRight className="w-3 h-3" />
@@ -223,3 +223,4 @@ export const ActiveAlertStream: React.FC<ActiveAlertStreamProps> = ({
     </div>
   );
 };
+

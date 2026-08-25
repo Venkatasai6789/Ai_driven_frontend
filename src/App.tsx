@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { QuickRail } from './components/shell/QuickRail';
 import { TopStatusBar } from './components/shell/TopStatusBar';
 import { SystemTopology } from './components/topology/SystemTopology';
@@ -9,7 +9,7 @@ import { ActiveIncidentCard } from './components/incident/ActiveIncidentCard';
 import { PipelineStepper } from './components/pipeline/PipelineStepper';
 import { SystemMetrics } from './components/metrics/SystemMetrics';
 import { PostMortemDrawer } from './components/drawer/PostMortemDrawer';
-import { defaultOOMIncident, chaosExperiments } from './data/mockIncidents';
+import { defaultOOMIncident, chaosExperiments, resolvedIncidentState } from './data/mockIncidents';
 import { ChaosExperiment, ActiveIncidentState } from './types';
 
 export default function App() {
@@ -17,7 +17,26 @@ export default function App() {
   const [currentExperimentId, setCurrentExperimentId] = useState<string>('exp-oom');
   const [isDrawerOpen, setIsDrawerOpen] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [isDark, setIsDark] = useState<boolean>(false);
+  
+  // Theme state with localStorage persistence
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    const saved = localStorage.getItem('aurora-sre-theme');
+    if (saved) return saved === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
+
+  // Left sidebar expanded/collapsed state
+  const [isSidebarExpanded, setIsSidebarExpanded] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('aurora-sre-theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('aurora-sre-theme', 'light');
+    }
+  }, [isDark]);
 
   // Triggering a chaos experiment updates the entire reactive control plane
   const handleTriggerExperiment = (exp: ChaosExperiment) => {
@@ -69,23 +88,39 @@ export default function App() {
     }
   };
 
+  const handleSelectService = (serviceId: string) => {
+    const matchedExp = chaosExperiments.find(
+      (e) => e.service === serviceId || (serviceId === 'checkout-service' && e.type === 'oom')
+    );
+    if (matchedExp) {
+      handleTriggerExperiment(matchedExp);
+    }
+  };
+
   return (
     <div
       id="aurora-root"
-      className="h-screen w-screen flex flex-row overflow-hidden bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#16A34A] selection:text-white font-sans"
+      className="h-screen w-screen flex flex-row overflow-hidden bg-[#F8FAFC] dark:bg-black text-[#0F172A] dark:text-[#F8FAFC] antialiased selection:bg-[#16A34A] selection:text-white font-sans transition-colors duration-300"
     >
       {/* 1. Left Quick-Action Rail */}
       <QuickRail
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
+        isExpanded={isSidebarExpanded}
+        onToggleExpand={() => setIsSidebarExpanded((prev) => !prev)}
       />
 
       {/* 2. Main Executive Application Canvas */}
-      <main className="flex-1 flex flex-col h-screen overflow-hidden min-w-0 bg-[#F8FAFC]">
+      <main className="flex-1 flex flex-col h-screen overflow-hidden min-w-0 bg-[#F8FAFC] dark:bg-black transition-colors duration-300">
         {/* Top Executive Status Bar */}
         <TopStatusBar
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
+          activeIncident={activeIncident}
+          onResetNominal={() => {
+            setActiveIncident(resolvedIncidentState);
+            setCurrentExperimentId('nominal');
+          }}
         />
 
         {/* Dashboard Workspace Scrollable Container */}
@@ -103,6 +138,7 @@ export default function App() {
               <SystemTopology
                 activeIncident={activeIncident}
                 onInvestigate={() => setIsDrawerOpen(true)}
+                onSelectService={handleSelectService}
               />
 
               {/* Card 2: Chaos Lab */}
